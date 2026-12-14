@@ -191,6 +191,40 @@ window.onload = wrap_img;
 .hp-top a { font-size: 0.85rem; color: var(--hp-muted); }
 .hp-project:target h2 { color: var(--hp-accent); }
 
+/* D29: text left, screenshot carousel right */
+.hp-project--shots {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+  gap: 2rem;
+  align-items: start;
+}
+.hp-carousel { margin-top: 0.4rem; }
+.hp-slides { display: grid; }
+.hp-slide {
+  grid-area: 1 / 1;            /* every slide in the same cell: the tallest sets the height */
+  margin: 0;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.6s ease, visibility 0.6s;
+}
+.hp-slide.is-active { opacity: 1; visibility: visible; }
+.hp-project .hp-slide img { margin: 0; max-width: none; }
+.hp-slide figcaption { margin-top: 0.5rem; font-size: 0.9rem; color: var(--hp-muted); text-align: center; }
+.hp-dots { display: flex; justify-content: center; gap: 0.5rem; margin-top: 0.6rem; }
+.hp-dot {
+  width: 0.7rem;
+  height: 0.7rem;
+  padding: 0;
+  border: 1px solid var(--hp-muted);
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+}
+.hp-dot[aria-current="true"] { background: var(--hp-accent); border-color: var(--hp-accent); }
+.hp-dot:focus-visible { outline: 2px solid var(--hp-accent); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .hp-slide { transition: none; } }
+@media (max-width: 800px) { .hp-project--shots { grid-template-columns: 1fr; gap: 0.5rem; } }
+
 .post-header{display:none}
 .wrapper{max-width:1080px}
 </style>
@@ -215,11 +249,11 @@ window.onload = wrap_img;
 </nav>
 <section class="hp-project" id="videolanguagescrubber"><h2>Video Language Scrubber <span class="hp-lock" title="Needs a login">🔒</span></h2><p class="hp-meta"><span class="hp-date">v1 shipped Dec 2026</span> <span class="hp-tag">hosted</span></p><p>Mutes swear words in downloaded videos for the kids&#x27; Plex libraries. It watches folders, lists new files as unscrubbed, and only scrubs on demand from a dashboard, one file at a time, writing back over the original.</p><p class="hp-top"><a href="#top">↑ back to top</a></p></section>
 <section class="hp-project" id="tv-countdown"><h2>TV Countdown <span class="hp-lock" title="Needs a login">🔒</span></h2><p class="hp-meta"><span class="hp-date">v1 shipped Dec 2026</span> <span class="hp-tag">hosted</span></p><p>A parenting helper for smoother screen-time transitions. Parents set and extend timers from their phone, and the TV shows a draining countdown ring with British voices, then locks when time is up. TVs only poll the server, so no TV needs a public address.</p><p class="hp-top"><a href="#top">↑ back to top</a></p></section>
-<section class="hp-project" id="tv-countdown-app"><h2>TV Countdown app</h2><p class="hp-meta"><span class="hp-date">v1 shipped Dec 2026</span> <span class="hp-tag">android-tv</span></p><p>The Android TV app for TV Countdown: a foreground service polls the server every couple of seconds, shows the draining ring, and locks the TV when time is up.</p><p class="hp-top"><a href="#top">↑ back to top</a></p></section>
+<section class="hp-project hp-project--shots" id="tv-countdown-app"><div class="hp-text"><h2>TV Countdown app</h2><p class="hp-meta"><span class="hp-date">v1 shipped Dec 2026</span> <span class="hp-tag">android-tv</span></p><p>The Android TV app for TV Countdown: a foreground service polls the server every couple of seconds, shows the draining ring, and locks the TV when time is up.</p><p class="hp-top"><a href="#top">↑ back to top</a></p></div><div class="hp-carousel" data-interval="8000"><div class="hp-slides"><figure class="hp-slide is-active"><img src="/assets/projects/tv-countdown-app/main.png" alt="The countdown over live TV" loading="lazy"><figcaption>The countdown over live TV</figcaption></figure><figure class="hp-slide"><img src="/assets/projects/tv-countdown-app/v1-lock.png" alt="Time&#x27;s up: the countdown lock until it&#x27;s time to go" loading="lazy"><figcaption>Time&#x27;s up: the countdown lock until it&#x27;s time to go</figcaption></figure></div><div class="hp-dots"><button type="button" class="hp-dot" aria-label="Show image 1 of 2: The countdown over live TV" aria-current="true"></button><button type="button" class="hp-dot" aria-label="Show image 2 of 2: Time&#x27;s up: the countdown lock until it&#x27;s time to go" aria-current="false"></button></div></div></section>
 <section class="hp-project" id="grindon"><h2>Grindon <span class="hp-lock" title="Needs a login">🔒</span></h2><p class="hp-meta"><span class="hp-date">v1 shipped Nov 2026</span> <span class="hp-tag">hosted</span></p><p>Turns an old Kindle Touch (4th gen) into a desk dashboard: a pomodoro timer and a &quot;Now &amp; Next&quot; board from Google Calendar, plus a holiday mode and a &quot;Time&#x27;s up&quot; alert. The Kindle stays dumb: it runs KOReader with a TRMNL plugin, and the server renders each screen.</p><p class="hp-top"><a href="#top">↑ back to top</a></p></section>
 <section class="hp-project" id="borking"><h2>Zombies on Borking High Street <span class="hp-lock" title="Needs a login">🔒</span></h2><p class="hp-meta"><span class="hp-date">v1 shipped Nov 2026</span> <span class="hp-tag">hosted</span></p><p>A one- or two-player local co-op side-scroller built with Three.js. Two kids walk the length of a Victorian and Edwardian Surrey market town, stomping zombie adults and dodging hazards. Built with my children as the play-testers.</p><p class="hp-top"><a href="#top">↑ back to top</a></p></section>
 <section class="hp-project" id="watchitlater"><h2>Watch It Later</h2><p class="hp-meta"><span class="hp-date">v1 shipped Jul 2026</span> <span class="hp-tag">hosted</span></p><p>A Go API that downloads my YouTube Watch Later playlist and uploads it to a Plex library on the NAS, so videos can be watched offline and without ads.</p><p class="hp-top"><a href="#top">↑ back to top</a></p></section>
-<section class="hp-project" id="screentime-gnome"><h2>Screentime overlay</h2><p class="hp-meta"><span class="hp-date">v1 shipped Jul 2026</span> <span class="hp-tag">gnome</span></p><p>A GNOME Shell extension and companion Python script that draw an on-screen countdown overlay, then lock, suspend or power off when time is up. Driven remotely over SSH by onoffapi.</p><p class="hp-top"><a href="#top">↑ back to top</a></p></section>
+<section class="hp-project hp-project--shots" id="screentime-gnome"><div class="hp-text"><h2>Screentime overlay</h2><p class="hp-meta"><span class="hp-date">v1 shipped Jul 2026</span> <span class="hp-tag">gnome</span></p><p>A GNOME Shell extension and companion Python script that draw an on-screen countdown overlay, then lock, suspend or power off when time is up. Driven remotely over SSH by onoffapi.</p><p class="hp-top"><a href="#top">↑ back to top</a></p></div><div class="hp-carousel" data-interval="8000"><div class="hp-slides"><figure class="hp-slide is-active"><img src="/assets/projects/screentime-gnome/main.png" alt="The screen-time overlay over a game" loading="lazy"><figcaption>The screen-time overlay over a game</figcaption></figure></div></div></section>
 <section class="hp-project" id="randoread"><h2>Randoread <span class="hp-lock" title="Needs a login">🔒</span></h2><p class="hp-meta"><span class="hp-date">v1 shipped Jul 2026</span> <span class="hp-tag">hosted</span></p><p>A small Go web service that reads my Dropbox-synced Obsidian vault and renders notes in a dark, GitHub-like theme. Daily opens today&#x27;s note. Rando picks one random note a day, so old ideas resurface instead of rotting.</p><p class="hp-top"><a href="#top">↑ back to top</a></p></section>
 <section class="hp-project" id="reflection"><h2>Evening Reflection <span class="hp-lock" title="Needs a login">🔒</span></h2><p class="hp-meta"><span class="hp-date">v1 shipped May 2026</span> <span class="hp-tag">hosted</span></p><p>A local-first chatbot that walks me through an evening reflection with the VOMITS journaling framework. FastAPI + React, streaming over SSE, with inference on a home GPU box through Ollama. Sessions are saved as markdown.</p><p class="hp-top"><a href="#top">↑ back to top</a></p></section>
 <section class="hp-project" id="onoffapi"><h2>onoffapi <span class="hp-lock" title="Needs a login">🔒</span></h2><p class="hp-meta"><span class="hp-date">v1 shipped Apr 2026</span> <span class="hp-tag">hosted</span></p><p>A zero-dependency Go API for remote power control of home machines: wake, ping and shut down, plus screen-time limits, which a GNOME extension and the TV app enforce on the devices.</p><p class="hp-top"><a href="#top">↑ back to top</a></p></section>
@@ -227,6 +261,7 @@ window.onload = wrap_img;
 <section class="hp-project" id="calplan"><h2>Fam Calplan</h2><p class="hp-meta"><span class="hp-date">v1 shipped Sep 2025</span> <span class="hp-tag">hosted</span></p><p>Turns the family Google Calendar into a printable weekly plan PDF and emails it, or files it into my notes vault.</p><p class="hp-top"><a href="#top">↑ back to top</a></p></section>
 <section class="hp-project" id="kaizen"><h2>Kaizen</h2><p class="hp-meta"><span class="hp-date">v1 shipped Sep 2025</span> <span class="hp-tag">hosted</span></p><p>A Fastify + TypeScript API behind small family conveniences: unread-inbox count, the kids&#x27; pocket-money balance, and an ISA portfolio summary.</p><p class="hp-top"><a href="#top">↑ back to top</a></p></section>
 </div>
+<script>(()=>{const still=matchMedia('(prefers-reduced-motion: reduce)').matches;document.querySelectorAll('.hp-carousel').forEach(c=>{const s=[...c.querySelectorAll('.hp-slide')],d=[...c.querySelectorAll('.hp-dot')];if(s.length<2)return;let i=0,t;const show=n=>{i=(n+s.length)%s.length;s.forEach((e,k)=>e.classList.toggle('is-active',k===i));d.forEach((e,k)=>e.setAttribute('aria-current',k===i))};const go=()=>{clearInterval(t);if(!still)t=setInterval(()=>show(i+1),+c.dataset.interval)};d.forEach((e,k)=>e.addEventListener('click',()=>{show(k);go()}));c.addEventListener('mouseenter',()=>clearInterval(t));c.addEventListener('mouseleave',go);go()})})();</script>
 
 
   </div>
