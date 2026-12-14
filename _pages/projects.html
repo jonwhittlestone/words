@@ -21,7 +21,7 @@ permalink: /projects/
 
 .hp-cards {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
   gap: 1rem;
   margin-bottom: 3rem;
 }
@@ -37,45 +37,52 @@ permalink: /projects/
   transition: transform 0.12s ease, border-color 0.12s ease;
 }
 .hp-card:hover, .hp-card:focus-visible { transform: translateY(-2px); border-color: var(--hp-accent); text-decoration: none; }
+/* host themes (e.g. minima's a:hover) recolour and underline links: keep card text as-is */
+.hp-card:hover, .hp-card:focus-visible, .hp-card:hover * { color: inherit; text-decoration: none; }
 .hp-card img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; border-bottom: 1px solid var(--hp-border); }
 .hp-card h3 { margin: 0.8rem 1rem 0.3rem; font-size: 1.1rem; }
 .hp-card p { margin: 0 1rem 0.6rem; }
 .hp-card .hp-meta { margin-top: auto; padding-bottom: 0.9rem; }
 
-/* D15/D16: blurred screenshot backgrounds. The image file itself is tiny (<=32px), so
-   nothing private is readable; blur just smooths it back up to card size. */
+/* D15/D21/D22: the screenshot fills the right half of the card and fades into it.
+   The file is 160px wide with a blur baked in, so the UI's layout reads but no text does.
+   The text half keeps the normal card colours, so contrast follows each site's theme. */
 .hp-card--bg {
   position: relative;
   isolation: isolate;
-  min-height: 11rem;
-  color: #f5f7fa;
-  border-color: rgba(255, 255, 255, 0.18);
-  background: #1d232a;
+  min-height: 10.5rem;
+  padding-right: 44%;
 }
 .hp-card--bg::before {
   content: "";
   position: absolute;
-  inset: -24px;                 /* bleed, so blurred edges never show */
-  z-index: -2;
-  background: var(--hp-bg) center / cover no-repeat;
-  filter: blur(14px) saturate(1.35);
-  transform: scale(1.05);
-  transition: transform 0.25s ease;
-}
-.hp-card--bg::after {
-  content: "";
-  position: absolute;
-  inset: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 52%;
   z-index: -1;
-  background: linear-gradient(160deg, rgba(10, 14, 20, 0.55) 0%, rgba(10, 14, 20, 0.8) 70%);
+  background: var(--hp-bg) left top / cover no-repeat;
+  filter: blur(1px) saturate(1.1);
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, rgba(0,0,0,.6) 30%, #000 60%);
+  mask-image: linear-gradient(to right, transparent 0%, rgba(0,0,0,.6) 30%, #000 60%);
+  transition: transform 0.25s ease;
+  transform-origin: left center;
 }
-.hp-card--bg:hover::before, .hp-card--bg:focus-visible::before { transform: scale(1.12); }
-.hp-card--bg h3 { text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5); }
-.hp-card--bg .hp-meta { color: rgba(245, 247, 250, 0.82); }
-.hp-card--bg .hp-tag { border-color: rgba(245, 247, 250, 0.45); }
+.hp-card--bg:hover::before, .hp-card--bg:focus-visible::before { transform: scale(1.04); }
 @media (prefers-reduced-motion: reduce) {
   .hp-card, .hp-card--bg::before { transition: none; }
-  .hp-card--bg:hover::before { transform: scale(1.05); }
+  .hp-card--bg:hover::before { transform: none; }
+}
+/* phones: a band across the top instead of a side panel */
+@media (max-width: 600px) {
+  .hp-card--bg { padding-right: 0; padding-top: 7.5rem; }
+  .hp-card--bg::before {
+    left: 0;
+    bottom: auto;
+    height: 7.5rem;
+    -webkit-mask-image: linear-gradient(to bottom, #000 60%, transparent 100%);
+    mask-image: linear-gradient(to bottom, #000 60%, transparent 100%);
+  }
 }
 
 .hp-meta { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; font-size: 0.85rem; color: var(--hp-muted); }
@@ -102,6 +109,7 @@ permalink: /projects/
 .hp-project:target h2 { color: var(--hp-accent); }
 
 .post-header{display:none}
+.wrapper{max-width:1080px}
 </style>
 {% raw %}
 <div class="hp" id="top">
