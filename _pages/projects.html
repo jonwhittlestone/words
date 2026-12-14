@@ -1,5 +1,6 @@
 ---
 layout: page
+title: Projects
 permalink: /projects/
 ---
 
@@ -41,6 +42,42 @@ permalink: /projects/
 .hp-card p { margin: 0 1rem 0.6rem; }
 .hp-card .hp-meta { margin-top: auto; padding-bottom: 0.9rem; }
 
+/* D15/D16: blurred screenshot backgrounds. The image file itself is tiny (<=32px), so
+   nothing private is readable; blur just smooths it back up to card size. */
+.hp-card--bg {
+  position: relative;
+  isolation: isolate;
+  min-height: 11rem;
+  color: #f5f7fa;
+  border-color: rgba(255, 255, 255, 0.18);
+  background: #1d232a;
+}
+.hp-card--bg::before {
+  content: "";
+  position: absolute;
+  inset: -24px;                 /* bleed, so blurred edges never show */
+  z-index: -2;
+  background: var(--hp-bg) center / cover no-repeat;
+  filter: blur(14px) saturate(1.35);
+  transform: scale(1.05);
+  transition: transform 0.25s ease;
+}
+.hp-card--bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(160deg, rgba(10, 14, 20, 0.55) 0%, rgba(10, 14, 20, 0.8) 70%);
+}
+.hp-card--bg:hover::before, .hp-card--bg:focus-visible::before { transform: scale(1.12); }
+.hp-card--bg h3 { text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5); }
+.hp-card--bg .hp-meta { color: rgba(245, 247, 250, 0.82); }
+.hp-card--bg .hp-tag { border-color: rgba(245, 247, 250, 0.45); }
+@media (prefers-reduced-motion: reduce) {
+  .hp-card, .hp-card--bg::before { transition: none; }
+  .hp-card--bg:hover::before { transform: scale(1.05); }
+}
+
 .hp-meta { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; font-size: 0.85rem; color: var(--hp-muted); }
 .hp-tag {
   padding: 0.05rem 0.5rem;
@@ -64,25 +101,26 @@ permalink: /projects/
 .hp-top a { font-size: 0.85rem; color: var(--hp-muted); }
 .hp-project:target h2 { color: var(--hp-accent); }
 
+.post-header{display:none}
 </style>
 {% raw %}
 <div class="hp" id="top">
 <h1 class="hp-title">Howapped Projects</h1>
 <p class="hp-intro">Projects to reduce friction 🧘</p>
 <nav class="hp-cards">
-<a class="hp-card" href="#videolanguagescrubber"><h3>Video Language Scrubber <span class="hp-lock" title="Needs a login">🔒</span></h3><p>Mutes swearing in kids&#x27; videos</p><p class="hp-meta"><span class="hp-date">v1 shipped Dec 2026</span> <span class="hp-tag">hosted</span></p></a>
-<a class="hp-card" href="#tv-countdown"><h3>TV Countdown <span class="hp-lock" title="Needs a login">🔒</span></h3><p>Gentler &quot;TV off now&quot; moments</p><p class="hp-meta"><span class="hp-date">v1 shipped Dec 2026</span> <span class="hp-tag">hosted</span></p></a>
-<a class="hp-card" href="#tv-countdown-app"><h3>TV Countdown app</h3><p>The TV half of TV Countdown</p><p class="hp-meta"><span class="hp-date">v1 shipped Dec 2026</span> <span class="hp-tag">android-tv</span></p></a>
-<a class="hp-card" href="#grindon"><h3>Grindon <span class="hp-lock" title="Needs a login">🔒</span></h3><p>An old Kindle, reborn as a desk dashboard</p><p class="hp-meta"><span class="hp-date">v1 shipped Nov 2026</span> <span class="hp-tag">hosted</span></p></a>
-<a class="hp-card" href="#borking"><h3>Zombies on Borking High Street <span class="hp-lock" title="Needs a login">🔒</span></h3><p>A co-op zombie side-scroller</p><p class="hp-meta"><span class="hp-date">v1 shipped Nov 2026</span> <span class="hp-tag">hosted</span></p></a>
-<a class="hp-card" href="#watchitlater"><h3>Watch It Later</h3><p>YouTube Watch Later → Plex</p><p class="hp-meta"><span class="hp-date">v1 shipped Jul 2026</span> <span class="hp-tag">hosted</span></p></a>
-<a class="hp-card" href="#screentime-gnome"><h3>Screentime overlay</h3><p>A countdown overlay that ends screen time</p><p class="hp-meta"><span class="hp-date">v1 shipped Jul 2026</span> <span class="hp-tag">gnome</span></p></a>
-<a class="hp-card" href="#randoread"><h3>Randoread <span class="hp-lock" title="Needs a login">🔒</span></h3><p>A random note from my vault, daily</p><p class="hp-meta"><span class="hp-date">v1 shipped Jul 2026</span> <span class="hp-tag">hosted</span></p></a>
-<a class="hp-card" href="#reflection"><h3>Evening Reflection <span class="hp-lock" title="Needs a login">🔒</span></h3><p>A local-LLM journaling companion</p><p class="hp-meta"><span class="hp-date">v1 shipped May 2026</span> <span class="hp-tag">hosted</span></p></a>
-<a class="hp-card" href="#onoffapi"><h3>onoffapi <span class="hp-lock" title="Needs a login">🔒</span></h3><p>Remote power and screen time for home machines</p><p class="hp-meta"><span class="hp-date">v1 shipped Apr 2026</span> <span class="hp-tag">hosted</span></p></a>
-<a class="hp-card" href="#browsernotes"><h3>Browser Notes <span class="hp-lock" title="Needs a login">🔒</span></h3><p>New-tab notes, synced everywhere</p><p class="hp-meta"><span class="hp-date">v1 shipped Feb 2026</span> <span class="hp-tag">hosted</span></p></a>
-<a class="hp-card" href="#calplan"><h3>Fam Calplan</h3><p>A weekly family plan, as a PDF</p><p class="hp-meta"><span class="hp-date">v1 shipped Sep 2025</span> <span class="hp-tag">hosted</span></p></a>
-<a class="hp-card" href="#kaizen"><h3>Kaizen</h3><p>Little family APIs</p><p class="hp-meta"><span class="hp-date">v1 shipped Sep 2025</span> <span class="hp-tag">hosted</span></p></a>
+<a class="hp-card hp-card--bg" href="#videolanguagescrubber" style="--hp-bg:url(&#x27;/assets/projects/cards/videolanguagescrubber.png&#x27;)"><h3>Video Language Scrubber <span class="hp-lock" title="Needs a login">🔒</span></h3><p>Mutes swearing in kids&#x27; videos</p><p class="hp-meta"><span class="hp-date">v1 shipped Dec 2026</span> <span class="hp-tag">hosted</span></p></a>
+<a class="hp-card hp-card--bg" href="#tv-countdown" style="--hp-bg:url(&#x27;/assets/projects/cards/tv-countdown.png&#x27;)"><h3>TV Countdown <span class="hp-lock" title="Needs a login">🔒</span></h3><p>Gentler &quot;TV off now&quot; moments</p><p class="hp-meta"><span class="hp-date">v1 shipped Dec 2026</span> <span class="hp-tag">hosted</span></p></a>
+<a class="hp-card hp-card--bg" href="#tv-countdown-app" style="--hp-bg:url(&#x27;/assets/projects/cards/tv-countdown-app.png&#x27;)"><h3>TV Countdown app</h3><p>The TV half of TV Countdown</p><p class="hp-meta"><span class="hp-date">v1 shipped Dec 2026</span> <span class="hp-tag">android-tv</span></p></a>
+<a class="hp-card hp-card--bg" href="#grindon" style="--hp-bg:url(&#x27;/assets/projects/cards/grindon.png&#x27;)"><h3>Grindon <span class="hp-lock" title="Needs a login">🔒</span></h3><p>An old Kindle, reborn as a desk dashboard</p><p class="hp-meta"><span class="hp-date">v1 shipped Nov 2026</span> <span class="hp-tag">hosted</span></p></a>
+<a class="hp-card hp-card--bg" href="#borking" style="--hp-bg:url(&#x27;/assets/projects/cards/borking.png&#x27;)"><h3>Zombies on Borking High Street <span class="hp-lock" title="Needs a login">🔒</span></h3><p>A co-op zombie side-scroller</p><p class="hp-meta"><span class="hp-date">v1 shipped Nov 2026</span> <span class="hp-tag">hosted</span></p></a>
+<a class="hp-card hp-card--bg" href="#watchitlater" style="--hp-bg:url(&#x27;/assets/projects/cards/watchitlater.png&#x27;)"><h3>Watch It Later</h3><p>YouTube Watch Later → Plex</p><p class="hp-meta"><span class="hp-date">v1 shipped Jul 2026</span> <span class="hp-tag">hosted</span></p></a>
+<a class="hp-card hp-card--bg" href="#screentime-gnome" style="--hp-bg:url(&#x27;/assets/projects/cards/screentime-gnome.png&#x27;)"><h3>Screentime overlay</h3><p>A countdown overlay that ends screen time</p><p class="hp-meta"><span class="hp-date">v1 shipped Jul 2026</span> <span class="hp-tag">gnome</span></p></a>
+<a class="hp-card hp-card--bg" href="#randoread" style="--hp-bg:url(&#x27;/assets/projects/cards/randoread.png&#x27;)"><h3>Randoread <span class="hp-lock" title="Needs a login">🔒</span></h3><p>A random note from my vault, daily</p><p class="hp-meta"><span class="hp-date">v1 shipped Jul 2026</span> <span class="hp-tag">hosted</span></p></a>
+<a class="hp-card hp-card--bg" href="#reflection" style="--hp-bg:url(&#x27;/assets/projects/cards/reflection.png&#x27;)"><h3>Evening Reflection <span class="hp-lock" title="Needs a login">🔒</span></h3><p>A local-LLM journaling companion</p><p class="hp-meta"><span class="hp-date">v1 shipped May 2026</span> <span class="hp-tag">hosted</span></p></a>
+<a class="hp-card hp-card--bg" href="#onoffapi" style="--hp-bg:url(&#x27;/assets/projects/cards/onoffapi.png&#x27;)"><h3>onoffapi <span class="hp-lock" title="Needs a login">🔒</span></h3><p>Remote power and screen time for home machines</p><p class="hp-meta"><span class="hp-date">v1 shipped Apr 2026</span> <span class="hp-tag">hosted</span></p></a>
+<a class="hp-card hp-card--bg" href="#browsernotes" style="--hp-bg:url(&#x27;/assets/projects/cards/browsernotes.png&#x27;)"><h3>Browser Notes <span class="hp-lock" title="Needs a login">🔒</span></h3><p>New-tab notes, synced everywhere</p><p class="hp-meta"><span class="hp-date">v1 shipped Feb 2026</span> <span class="hp-tag">hosted</span></p></a>
+<a class="hp-card hp-card--bg" href="#calplan" style="--hp-bg:url(&#x27;/assets/projects/cards/calplan.png&#x27;)"><h3>Fam Calplan</h3><p>A weekly family plan, as a PDF</p><p class="hp-meta"><span class="hp-date">v1 shipped Sep 2025</span> <span class="hp-tag">hosted</span></p></a>
+<a class="hp-card hp-card--bg" href="#kaizen" style="--hp-bg:url(&#x27;/assets/projects/cards/kaizen.png&#x27;)"><h3>Kaizen</h3><p>Little family APIs</p><p class="hp-meta"><span class="hp-date">v1 shipped Sep 2025</span> <span class="hp-tag">hosted</span></p></a>
 </nav>
 <section class="hp-project" id="videolanguagescrubber"><h2>Video Language Scrubber <span class="hp-lock" title="Needs a login">🔒</span></h2><p class="hp-meta"><span class="hp-date">v1 shipped Dec 2026</span> <span class="hp-tag">hosted</span></p><p>Mutes swear words in downloaded videos for the kids&#x27; Plex libraries. It watches folders, lists new files as unscrubbed, and only scrubs on demand from a dashboard, one file at a time, writing back over the original.</p><p class="hp-top"><a href="#top">↑ back to top</a></p></section>
 <section class="hp-project" id="tv-countdown"><h2>TV Countdown <span class="hp-lock" title="Needs a login">🔒</span></h2><p class="hp-meta"><span class="hp-date">v1 shipped Dec 2026</span> <span class="hp-tag">hosted</span></p><p>A parenting helper for smoother screen-time transitions. Parents set and extend timers from their phone, and the TV shows a draining countdown ring with British voices, then locks when time is up. TVs only poll the server, so no TV needs a public address.</p><p class="hp-top"><a href="#top">↑ back to top</a></p></section>
